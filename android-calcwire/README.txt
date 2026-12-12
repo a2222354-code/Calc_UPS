@@ -1,4 +1,4 @@
-AWG калькулятор: проект Android Studio
+Calc UPS: проект Android Studio
 
 Как получить APK
 1. Установи Android Studio (бесплатно, developer.android.com/studio).

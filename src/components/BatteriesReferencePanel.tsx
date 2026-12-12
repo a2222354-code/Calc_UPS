@@ -249,7 +249,7 @@ export function BatteriesReferencePanel({
             </>
           ) : (
             <p className="text-sm text-rose-600 dark:text-rose-400">
-              Укажите число ячеек от 1 до 60 и ёмкость от 0,1 до 5000 А·ч.
+              Необходимо указать число ячеек от 1 до 60 и ёмкость от 0,1 до 5000 А·ч.
             </p>
           )}
         </aside>

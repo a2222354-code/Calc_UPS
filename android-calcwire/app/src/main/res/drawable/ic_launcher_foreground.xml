@@ -4,54 +4,82 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer signal amber gauge ring -->
+    <!-- Left negative wire (-): smooth curve from left terminal into safe zone -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41,38 C41,26 25,27 25,42 L25,58"
+        android:strokeWidth="4.2"
+        android:strokeColor="#4EA1D3"
+        android:strokeLineCap="round" />
+    <!-- Copper wire tip at left end -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M25,59 L25,63.5"
+        android:strokeWidth="2.6"
+        android:strokeColor="#D4844A"
+        android:strokeLineCap="round" />
+
+    <!-- Right positive wire (+): smooth curve from right terminal into safe zone -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M67,38 C67,26 83,27 83,42 L83,58"
+        android:strokeWidth="4.2"
+        android:strokeColor="#E05245"
+        android:strokeLineCap="round" />
+    <!-- Copper wire tip at right end -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M83,59 L83,63.5"
+        android:strokeWidth="2.6"
+        android:strokeColor="#D4844A"
+        android:strokeLineCap="round" />
+
+    <!-- Left terminal post & copper clamp -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M37.5,38 h7 v6 h-7 z" />
+    <path
+        android:fillColor="#C9763C"
+        android:pathData="M38.8,35.5 h4.4 v3.5 h-4.4 z" />
+
+    <!-- Right terminal post & copper clamp -->
+    <path
+        android:fillColor="#E05245"
+        android:pathData="M63.5,38 h7 v6 h-7 z" />
+    <path
+        android:fillColor="#C9763C"
+        android:pathData="M64.8,35.5 h4.4 v3.5 h-4.4 z" />
+
+    <!-- Battery casing body -->
     <path
         android:fillColor="#1D3B4D"
-        android:pathData="M54,54 m-31,0 a31,31 0 1,0 62,0 a31,31 0 1,0 -62,0"
-        android:strokeWidth="2.8"
+        android:pathData="M37,43 h34 a4,4 0 0,1 4,4 v24 a4,4 0 0,1 -4,4 h-34 a4,4 0 0,1 -4,-4 v-24 a4,4 0 0,1 4,-4 z"
+        android:strokeWidth="2.4"
         android:strokeColor="#FFC400" />
-    <!-- Inner dark cavity around copper bundle -->
+
+    <!-- Battery top lid highlight -->
     <path
-        android:fillColor="#13222B"
-        android:pathData="M54,54 m-23.5,0 a23.5,23.5 0 1,0 47,0 a23.5,23.5 0 1,0 -47,0" />
-    <!-- 7-strand copper conductor bundle -->
-    <!-- Center strand -->
+        android:fillColor="#264C63"
+        android:pathData="M37,44.2 h34 a2.8,2.8 0 0,1 2.8,2.8 v5 h-39.6 v-5 a2.8,2.8 0 0,1 2.8,-2.8 z" />
+
+    <!-- Minus symbol (-) -->
     <path
-        android:fillColor="#C9763C"
-        android:pathData="M54,54 m-6.4,0 a6.4,6.4 0 1,0 12.8,0 a6.4,6.4 0 1,0 -12.8,0" />
-    <!-- Top strand (54, 40.4) -->
+        android:fillColor="#00000000"
+        android:pathData="M38.5,48.2 h5"
+        android:strokeWidth="1.8"
+        android:strokeColor="#93C5FD"
+        android:strokeLineCap="round" />
+
+    <!-- Plus symbol (+) -->
     <path
-        android:fillColor="#D4844A"
-        android:pathData="M54,40.4 m-6.4,0 a6.4,6.4 0 1,0 12.8,0 a6.4,6.4 0 1,0 -12.8,0" />
-    <!-- Top-right strand (65.8, 47.2) -->
-    <path
-        android:fillColor="#C9763C"
-        android:pathData="M65.8,47.2 m-6.4,0 a6.4,6.4 0 1,0 12.8,0 a6.4,6.4 0 1,0 -12.8,0" />
-    <!-- Bottom-right strand (65.8, 60.8) -->
-    <path
-        android:fillColor="#B3632C"
-        android:pathData="M65.8,60.8 m-6.4,0 a6.4,6.4 0 1,0 12.8,0 a6.4,6.4 0 1,0 -12.8,0" />
-    <!-- Bottom strand (54, 67.6) -->
-    <path
-        android:fillColor="#B3632C"
-        android:pathData="M54,67.6 m-6.4,0 a6.4,6.4 0 1,0 12.8,0 a6.4,6.4 0 1,0 -12.8,0" />
-    <!-- Bottom-left strand (42.2, 60.8) -->
-    <path
-        android:fillColor="#C9763C"
-        android:pathData="M42.2,60.8 m-6.4,0 a6.4,6.4 0 1,0 12.8,0 a6.4,6.4 0 1,0 -12.8,0" />
-    <!-- Top-left strand (42.2, 47.2) -->
-    <path
-        android:fillColor="#E09A62"
-        android:pathData="M42.2,47.2 m-6.4,0 a6.4,6.4 0 1,0 12.8,0 a6.4,6.4 0 1,0 -12.8,0" />
-    <!-- Lightning bolt dark halo for crisp contrast -->
-    <path
-        android:fillColor="#18242C"
-        android:pathData="M56.8,37.2 L43.4,56.0 L52.1,56.0 L50.1,70.8 L64.6,51.6 L55.8,51.6 Z"
-        android:strokeWidth="2.8"
-        android:strokeColor="#18242C"
-        android:strokeLineJoin="round" />
-    <!-- High-contrast signal amber bolt -->
+        android:fillColor="#00000000"
+        android:pathData="M64.5,48.2 h5 M67,45.7 v5"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FCA5A5"
+        android:strokeLineCap="round" />
+
+    <!-- Central lightning bolt inside battery -->
     <path
         android:fillColor="#FFC400"
-        android:pathData="M56.8,37.2 L43.4,56.0 L52.1,56.0 L50.1,70.8 L64.6,51.6 L55.8,51.6 Z" />
+        android:pathData="M55.6,55.2 L47.8,64.6 L53.3,64.6 L52.0,72.2 L60.2,62.4 L54.6,62.4 Z" />
 </vector>

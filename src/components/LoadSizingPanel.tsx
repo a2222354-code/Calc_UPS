@@ -63,9 +63,9 @@ export function LoadSizingPanel({ preset, onConsumePreset }: LoadSizingPanelProp
   const parsedDrop = parseNum(drop);
 
   const errMsg = !(parsedVal > 0)
-    ? 'Введите мощность или ток.'
+    ? 'Необходимо указать мощность или ток.'
     : !(parsedU > 0)
-      ? 'Введите напряжение сети.'
+      ? 'Необходимо указать напряжение сети.'
       : !(parsedCos >= 0.1 && parsedCos <= 1)
         ? 'cos φ должен быть от 0,1 до 1.'
         : !(parsedLen > 0 && parsedLen <= 1000)
@@ -326,7 +326,7 @@ export function LoadSizingPanel({ preset, onConsumePreset }: LoadSizingPanelProp
               <div className="mt-5 p-3.5 rounded-xl bg-[#F2F4F5] dark:bg-[#0F171C] border border-slate-200 dark:border-slate-700/80 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Допустимый длительный ток выбранного сечения:{' '}
                 <strong className="font-mono text-slate-900 dark:text-white">{result.aFin} А</strong>.
-                Номинал автомата или предохранителя ставьте не выше этого значения.
+                Номинал автомата или предохранителя следует ставить не выше этого значения.
               </div>
             )}
           </>

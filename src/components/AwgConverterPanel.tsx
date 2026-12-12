@@ -70,7 +70,7 @@ export function AwgConverterPanel() {
     if (src === 'awg') {
       const n = parseAwg(vAwg);
       if (Number.isNaN(n)) {
-        return { error: 'Введите номер AWG от 1 до 40 или 1/0, 2/0, 3/0, 4/0.' };
+        return { error: 'Необходимо ввести номер AWG от 1 до 40 или 1/0, 2/0, 3/0, 4/0.' };
       }
       const s = awgArea(n);
       const d = awgDiam(n);
@@ -89,7 +89,7 @@ export function AwgConverterPanel() {
     } else {
       const S = parseNum(vMm);
       if (!(S > 0 && S <= 1000)) {
-        return { error: 'Введите сечение в мм² от 0,05 до 1000.' };
+        return { error: 'Необходимо ввести сечение в мм² от 0,05 до 1000.' };
       }
       const per = S / count;
       const nf = areaToAwg(per);
@@ -172,14 +172,14 @@ export function AwgConverterPanel() {
           </div>
 
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
-            Для силовых калибров вводите <span className="font-mono">1/0</span>, <span className="font-mono">2/0</span>, <span className="font-mono">3/0</span> или <span className="font-mono">4/0</span>. Подбор AWG по мм² всегда округляется в сторону более толстого провода.
+            Для силовых калибров следует вводить <span className="font-mono">1/0</span>, <span className="font-mono">2/0</span>, <span className="font-mono">3/0</span> или <span className="font-mono">4/0</span>. Подбор AWG по мм² всегда округляется в сторону более толстого провода.
           </p>
         </section>
 
         <section className="bg-white dark:bg-[#18242C] border border-slate-200 dark:border-slate-700/80 rounded-2xl p-5 sm:p-6">
           <div className="flex items-baseline justify-between gap-4 mb-3">
             <h2 className="text-lg font-semibold tracking-tight">Таблица AWG</h2>
-            <span className="text-xs text-slate-500 dark:text-slate-400">Нажмите строку для подстановки</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">Выбор строки подставляет значение в расчёт</span>
           </div>
 
           <div className="overflow-x-auto max-h-[420px] overflow-y-auto">

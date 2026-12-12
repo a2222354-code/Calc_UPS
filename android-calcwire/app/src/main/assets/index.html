@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Калькулятор AWG и мм²</title>
+<title>Calc UPS</title>
 <style>
 :root{
   --bg:#f2f4f5; --card:#ffffff; --ink:#18242c; --mute:#5b6b75; --line:#d6dde1;
@@ -67,7 +67,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}
 </head>
 <body>
 <main>
-  <h1>Сечение провода</h1>
+  <h1>Calc UPS</h1>
   <p class="lead">AWG, диаметр, сечение и подбор кабеля по току или мощности. Округление всегда в большую сторону.</p>
 
   <div class="seg" role="tablist" aria-label="Режим">
@@ -83,7 +83,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}
       <div><label for="sec">Сечение, мм²</label><input id="sec" type="text" inputmode="decimal" autocomplete="off"></div>
       <div><label for="dia">Диаметр жилы, мм</label><input id="dia" type="text" inputmode="decimal" autocomplete="off" value="4"></div>
     </div>
-    <p class="hint">Меняй любое поле, второе пересчитается. Формула для сплошной круглой жилы.</p>
+    <p class="hint">При изменении любого поля второе пересчитывается автоматически. Формула для сплошной круглой жилы.</p>
     <div class="row2">
       <div><label for="c-mat">Материал жилы</label><select id="c-mat"><option value="cu">Медь</option><option value="al">Алюминий</option></select></div>
       <div><label for="c-lay">Прокладка</label><select id="c-lay"><option value="1">Открыто, одиночные провода</option><option value="2">В трубе, 2 одножильных</option><option value="3">В трубе, 3 одножильных</option><option value="4">Многожильный, 2 жилы</option><option value="5">Многожильный, 3 жилы</option></select></div>
@@ -131,7 +131,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}
       <div><label for="cnt">Проводов</label><input id="cnt" type="text" inputmode="numeric" autocomplete="off" value="1"></div>
       <div></div>
     </div>
-    <p class="hint">Меняй AWG или сечение, второе поле пересчитается. Для толстых проводов вводи 1/0, 2/0, 3/0 или 4/0. По сечению подбирается AWG не тоньше нужного.</p>
+    <p class="hint">При изменении AWG или сечения второе поле пересчитывается автоматически. Для толстых проводов следует вводить 1/0, 2/0, 3/0 или 4/0. По сечению подбирается AWG не тоньше нужного.</p>
     <p class="err" id="err" role="alert" hidden></p>
   </section>
   <section class="card" id="out" hidden aria-live="polite"></section>
@@ -141,7 +141,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}
       <div><label for="k-q">Поиск по названию</label><input id="k-q" type="text" autocomplete="off" placeholder="например, ВВГ"></div>
       <div><label for="k-grp">Тип</label><select id="k-grp"><option value="all">Все</option><option value="p">Силовые</option><option value="m">Установочные</option><option value="f">Гибкие и шнуры</option><option value="v">Воздушные</option></select></div>
     </div>
-    <p class="hint">Нажми на название, чтобы открыть характеристики. Значения типовые, по ГОСТ и техническим описаниям производителей. Для конкретного кабеля смотри его маркировку и ТУ.</p></div>
+    <p class="hint">Выбор названия открывает характеристики. Значения типовые, по ГОСТ и техническим описаниям производителей. Для конкретного кабеля необходимо смотреть его маркировку и ТУ.</p></div>
     <div id="k-list"></div>
   </section>
   <section id="panel-b" hidden>
@@ -160,21 +160,21 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}
         <div><label for="b-rate">Ток заряда</label><select id="b-rate"><option value="std">Стандартный</option><option value="fast">Быстрый (макс.)</option></select></div>
       </div>
       <div class="bcalc" id="b-calc-out"></div>
-      <p class="hint">Нажми на тип аккумулятора ниже, чтобы открыть напряжения, токи, алгоритм заряда, температурный режим и требования BMS.</p>
+      <p class="hint">Выбор типа аккумулятора ниже открывает напряжения, токи, алгоритм заряда, температурный режим и требования BMS.</p>
     </div>
     <div id="b-list"></div>
   </section>
 
   <div id="awg-table" hidden>
   <h2>Таблица AWG</h2>
-  <p class="hint" style="margin-top:4px">Нажми на строку, чтобы подставить её в расчёт.</p>
+  <p class="hint" style="margin-top:4px">Выбор строки подставляет её в расчёт.</p>
   <div class="card box"><table>
     <thead><tr><th>AWG</th><th>мм²</th><th>Диаметр, мм</th></tr></thead>
     <tbody id="tbody"></tbody>
   </table></div>
   </div>
 
-  <footer>Диаметр d = 0,127 × 92^((36 − n) / 39) мм, сечение S = π·d²/4. Допустимые токи взяты из таблиц ПУЭ 1.3.4 и 1.3.5 (провода с резиновой и ПВХ изоляцией, жила +65 °C, воздух +25 °C), на группы проводов поправки не вводятся. Падение напряжения считается по сопротивлению нагретой жилы без учёта реактивной составляющей. Это ориентир: для ответственных линий и расчёта аккумуляторных цепей проверь результат у электрика.</footer>
+  <footer>Диаметр d = 0,127 × 92^((36 − n) / 39) мм, сечение S = π·d²/4. Допустимые токи взяты из таблиц ПУЭ 1.3.4 и 1.3.5 (провода с резиновой и ПВХ изоляцией, жила +65 °C, воздух +25 °C), на группы проводов поправки не вводятся. Падение напряжения считается по сопротивлению нагретой жилы без учёта реактивной составляющей. Это ориентир: для ответственных линий и расчёта аккумуляторных цепей результат необходимо проверять у специалиста.</footer>
 </main>
 
 <script>
@@ -235,11 +235,11 @@ if (typeof document!=='undefined') (function(){
   function fromSec(){ var s=parseNum(sec.value); if(s>0){ dia.value=num(areaToDia(s)); } cOut(); }
   function cOut(){
     var s=parseNum(sec.value), d=parseNum(dia.value);
-    $('c-out').innerHTML = (s>0&&d>0) ? 'Диаметр '+fmt(d,2)+' мм, сечение '+fmt(s,2)+' мм²'+aw(s) : 'Введи диаметр или сечение.';
+    $('c-out').innerHTML = (s>0&&d>0) ? 'Диаметр '+fmt(d,2)+' мм, сечение '+fmt(s,2)+' мм²'+aw(s) : 'Необходимо ввести диаметр или сечение.';
     $('c-amp').innerHTML = s>0 ? ampHtml(s) : '';
     var n=parseInt($('sn').value,10), sdm=parseNum($('sd').value);
     if(n>=1&&sdm>0){ var t=n*diaToArea(sdm), st=stdAtLeast(t); $('s-out').innerHTML='Сечение: <b>'+fmt(t,2)+' мм²</b>'+aw(t)+'<br>'+ampHtml(t)+'<br>Равный по сечению сплошной провод: '+fmt(areaToDia(t),2)+' мм<br>Ближайшее стандартное не меньше: '+(st?fmt(st,st%1?2:0)+' мм²':'больше 240 мм²'); }
-    else $('s-out').textContent='Введи число и диаметр жилок.';
+    else $('s-out').textContent='Необходимо ввести число и диаметр жилок.';
   }
   dia.addEventListener('input',fromDia); sec.addEventListener('input',fromSec);
   ['sn','sd','c-mat','c-lay'].forEach(function(id){ $(id).addEventListener('input',cOut); });
@@ -253,7 +253,7 @@ if (typeof document!=='undefined') (function(){
     $('d-unit').hidden = known==='I';
     var o={known:known,val:parseNum($('d-val').value),kw:$('d-unit').value==='kw',net:net,U:parseNum($('d-u').value),cos:net==='dc'?1:parseNum($('d-cos').value),
            len:parseNum($('d-len').value),mat:$('d-mat').value,lay:$('d-lay').value,drop:parseNum($('d-drop').value)};
-    var bad = !(o.val>0)?'Введи мощность или ток.' : !(o.U>0)?'Введи напряжение.' : !(o.cos>=0.1&&o.cos<=1)?'cos φ должен быть от 0,1 до 1.' : !(o.len>0&&o.len<=1000)?'Длина от 0,1 до 1000 м.' : !(o.drop>=0.1&&o.drop<=20)?'Падение напряжения от 0,1 до 20%.' : '';
+    var bad = !(o.val>0)?'Необходимо ввести мощность или ток.' : !(o.U>0)?'Необходимо ввести напряжение.' : !(o.cos>=0.1&&o.cos<=1)?'cos φ должен быть от 0,1 до 1.' : !(o.len>0&&o.len<=1000)?'Длина от 0,1 до 1000 м.' : !(o.drop>=0.1&&o.drop<=20)?'Падение напряжения от 0,1 до 20%.' : '';
     if(bad){ dOut.innerHTML='<p class="err">'+bad+'</p>'; return; }
     var r=loadCalc(o), f=fmt;
     if(r.fin===null){
@@ -261,7 +261,7 @@ if (typeof document!=='undefined') (function(){
     }
     dOut.innerHTML='<div class="result">'+wire(areaToDia(r.fin))+'<div><div class="big">'+f(r.fin,r.fin%1?1:0)+'<small>мм²</small></div><div class="hint" style="margin:2px 0 0">'+aw(r.fin).replace(/^ \(|\)$/g,'')+'</div>'+
       '<dl><dt>Ток нагрузки</dt><dd>'+f(r.I,1)+' А</dd><dt>По нагреву</dt><dd>'+f(r.sh,r.sh%1?1:0)+' мм² ('+r.ah+' А)</dd><dt>По падению</dt><dd>от '+f(r.sd,1)+' мм²</dd></dl></div></div>'+
-      '<div class="pick">Падение напряжения: <b>'+f(r.dU,2)+' В ('+f(r.pct,1)+'%)</b><br>Потери в кабеле: '+f(r.loss,0)+' Вт'+(r.aFin?'<br>Допустимый ток выбранного сечения: '+r.aFin+' А. Автомат ставь не выше этого тока.':'')+'</div>';
+      '<div class="pick">Падение напряжения: <b>'+f(r.dU,2)+' В ('+f(r.pct,1)+'%)</b><br>Потери в кабеле: '+f(r.loss,0)+' Вт'+(r.aFin?'<br>Допустимый ток выбранного сечения: '+r.aFin+' А. Автомат следует ставить не выше этого тока.':'')+'</div>';
   }
   ['d-known','d-val','d-unit','d-u','d-cos','d-len','d-mat','d-lay','d-drop'].forEach(function(id){ $(id).addEventListener('input',calcD); });
   $('d-net').addEventListener('input',function(){
@@ -278,7 +278,7 @@ if (typeof document!=='undefined') (function(){
     if(!(c>=1&&c<=20)){ return showErr('Число проводов должно быть от 1 до 20.'); }
     if(src==='awg'){
       var n=parseAwg(vA.value);
-      if(isNaN(n)){ return showErr('Введи номер AWG от 1 до 40 или 1/0, 2/0, 3/0, 4/0.'); }
+      if(isNaN(n)){ return showErr('Необходимо ввести номер AWG от 1 до 40 или 1/0, 2/0, 3/0, 4/0.'); }
       var s=awgArea(n), d=awgDiam(n), tot=s*c, sa=stdAtLeast(tot), sn=stdNearest(tot);
       vM.value=num(tot);
       out.innerHTML='<div class="result">'+wire(d)+'<div><div class="big">'+fmt(tot,tot<10?2:1)+'<small>мм²</small></div>'+
@@ -287,7 +287,7 @@ if (typeof document!=='undefined') (function(){
         '<div class="pick">Стандартное сечение не меньше: <b>'+(sa?fmt(sa,sa<10?(sa%1?2:0):0)+' мм²':'больше 240 мм²')+'</b><br>Ближайшее по значению: '+fmt(sn,sn<10?(sn%1?2:0):0)+' мм²</div>';
     } else {
       var S=parseNum(vM.value);
-      if(!(S>0&&S<=1000)){ return showErr('Введи сечение в мм² от 0,05 до 1000.'); }
+      if(!(S>0&&S<=1000)){ return showErr('Необходимо ввести сечение в мм² от 0,05 до 1000.'); }
       var per=S/c, nf=areaToAwg(per), safe=Math.floor(nf+1e-9), near=Math.round(nf);
       if(safe<-3){ return showErr('Для такого сечения нужны несколько проводов или кабель толще 4/0 AWG.'); }
       if(safe>40){ return showErr('Слишком тонкий провод.'); }
@@ -462,7 +462,7 @@ if (typeof document!=='undefined') (function(){
      defS:4,sMin:1,sMax:24,uNom:3.05,uChg:3.95,uFloat:3.55,uMin:1.6,cStd:0.5,cFast:1.5,
      r:[
       ['Номинал ячейки','3,0–3,1 В (типовые 4S ≈ 12 В; 8S ≈ 24 В; 16S ≈ 48 В), но кривая разряда более пологая, чем у LFP.'],
-      ['Напряжение заряда (CV)','3,85–4,05 В/яч (зависит от катода конкретной модели; сверяй паспорт ячейки!).'],
+      ['Напряжение заряда (CV)','3,85–4,05 В/яч (зависит от катода конкретной модели; необходимо сверять паспорт ячейки!).'],
       ['Минимальный разряд','1,50–2,00 В/яч (широкий рабочий диапазон напряжений — инвертор/BMS должны его поддерживать).'],
       ['Алгоритм зарядки','CC/CV без импульсной десульфатации.'],
       ['Ток заряда','0,5C–1C стандартно, до 2C–3C при плюсовой температуре.'],
@@ -521,7 +521,7 @@ if (typeof document!=='undefined') (function(){
     var b=curBat(), s=parseInt(bS.value,10), ah=parseNum(bAh.value);
     $('b-s-l').textContent = b.g==='pb' ? 'Банок по 2 В (6 = 12 В, 12 = 24 В)' : 'Ячеек последовательно (S)';
     if(!(s>=1&&s<=60) || !(ah>0&&ah<=5000)){
-      $('b-calc-out').innerHTML='<p class="err">Укажи число ячеек (1–60) и ёмкость в А·ч.</p>'; lastPack=null; return;
+      $('b-calc-out').innerHTML='<p class="err">Необходимо указать число ячеек (1–60) и ёмкость в А·ч.</p>'; lastPack=null; return;
     }
     var uNom=b.uNom*s, uChg=b.uChg*s, uMin=b.uMin*s, uFloat=b.uFloat?b.uFloat*s:0;
     var rate = bRate.value==='fast' ? b.cFast : b.cStd;

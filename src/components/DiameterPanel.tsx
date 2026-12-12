@@ -97,7 +97,7 @@ export function DiameterPanel() {
           </div>
 
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
-            Меняйте любое поле — второе пересчитывается автоматически без изоляции (чистая токопроводящая жила).
+            При изменении любого поля второе пересчитывается автоматически без изоляции (чистая токопроводящая жила).
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 pt-5 border-t border-slate-200 dark:border-slate-700/80">
@@ -216,7 +216,7 @@ export function DiameterPanel() {
             </div>
           ) : (
             <p className="text-sm text-rose-600 dark:text-rose-400 mt-4">
-              Введите корректное число и диаметр проволок.
+              Необходимо ввести корректное число и диаметр проволок.
             </p>
           )}
         </section>
@@ -275,7 +275,7 @@ export function DiameterPanel() {
           </>
         ) : (
           <p className="text-sm text-rose-600 dark:text-rose-400">
-            Введите положительный диаметр или сечение жилы.
+            Необходимо ввести положительный диаметр или сечение жилы.
           </p>
         )}
       </aside>

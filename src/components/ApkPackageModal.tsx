@@ -23,10 +23,10 @@ export function ApkPackageModal({ open, onClose }: ApkPackageModalProps) {
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-700">
           <div>
             <h2 id="apk-modal-title" className="text-xl font-bold tracking-tight">
-              Пакет CalcWire для Android APK
+              Пакет Calc UPS для Android APK
             </h2>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Аудит репозитория GitHub, адаптивная иконка лаунчера и обновлённый офлайн-интерфейс
+              Адаптивная иконка аккумулятора с проводами и обновлённый офлайн-интерфейс
             </p>
           </div>
           <button
@@ -42,13 +42,13 @@ export function ApkPackageModal({ open, onClose }: ApkPackageModalProps) {
         {/* Icon Previews across Android Launcher Shapes */}
         <div className="mt-5">
           <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
-            Превью новой иконки APK (adaptive-icon + mipmap mdpi–xxxhdpi)
+            Превью иконки APK (adaptive-icon + mipmap mdpi–xxxhdpi)
           </div>
           <div className="grid grid-cols-3 gap-4 p-4 rounded-xl bg-[#F2F4F5] dark:bg-[#0F171C] border border-slate-200 dark:border-slate-700/80">
             <div className="flex flex-col items-center gap-2">
               <img
                 src="/icon-512.png"
-                alt="Квадратная скруглённая иконка CalcWire"
+                alt="Квадратная скруглённая иконка Calc UPS"
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-sm"
               />
               <span className="text-xs text-slate-500 dark:text-slate-400">Squircle / One UI</span>
@@ -56,7 +56,7 @@ export function ApkPackageModal({ open, onClose }: ApkPackageModalProps) {
             <div className="flex flex-col items-center gap-2">
               <img
                 src="/icon-512.png"
-                alt="Круглая иконка CalcWire"
+                alt="Круглая иконка Calc UPS"
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-full shadow-sm"
               />
               <span className="text-xs text-slate-500 dark:text-slate-400">Круг / Pixel</span>
@@ -64,7 +64,7 @@ export function ApkPackageModal({ open, onClose }: ApkPackageModalProps) {
             <div className="flex flex-col items-center gap-2">
               <img
                 src="/icon.svg"
-                alt="Адаптивная векторная иконка CalcWire"
+                alt="Адаптивная векторная иконка Calc UPS"
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl shadow-sm"
               />
               <span className="text-xs text-slate-500 dark:text-slate-400">Вектор API 26+</span>
@@ -74,24 +74,22 @@ export function ApkPackageModal({ open, onClose }: ApkPackageModalProps) {
 
         {/* Repository Audit Summary */}
         <div className="mt-5 space-y-3 text-sm">
-          <div className="font-semibold">Что проанализировано и обновлено в CalcWire:</div>
+          <div className="font-semibold">Состав обновлённого Android-пакета Calc UPS:</div>
           <ul className="space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed">
             <li>
-              <strong className="text-slate-900 dark:text-white">Архитектура:</strong> Android WebView-оболочка (
-              <span className="font-mono text-xs">MainActivity.java</span>, <span className="font-mono text-xs">minSdk 21</span> /{' '}
-              <span className="font-mono text-xs">targetSdk 34</span>, офлайн{' '}
-              <span className="font-mono text-xs">assets/index.html</span>) с автосборкой APK через GitHub Actions.
+              <strong className="text-slate-900 dark:text-white">Название и манифест:</strong> В{' '}
+              <span className="font-mono text-xs">strings.xml</span> задано имя <span className="font-mono text-xs">Calc UPS</span>, в{' '}
+              <span className="font-mono text-xs">AndroidManifest.xml</span> подключены{' '}
+              <span className="font-mono text-xs">android:icon</span> и <span className="font-mono text-xs">android:roundIcon</span>.
             </li>
             <li>
-              <strong className="text-slate-900 dark:text-white">Добавлена иконка APK:</strong> В{' '}
-              <span className="font-mono text-xs">AndroidManifest.xml</span> прописаны{' '}
-              <span className="font-mono text-xs">android:icon</span> и <span className="font-mono text-xs">android:roundIcon</span>, добавлены векторные слои{' '}
-              <span className="font-mono text-xs">mipmap-anydpi-v26</span> и PNG во все плотности от <span className="font-mono text-xs">mdpi</span> (48px) до{' '}
+              <strong className="text-slate-900 dark:text-white">Иконка аккумулятора с проводами:</strong> Векторные слои{' '}
+              <span className="font-mono text-xs">mipmap-anydpi-v26</span> и PNG во всех плотностях от <span className="font-mono text-xs">mdpi</span> (48px) до{' '}
               <span className="font-mono text-xs">xxxhdpi</span> (192px).
             </li>
             <li>
-              <strong className="text-slate-900 dark:text-white">Добавлено меню «Аккумуляторы и зарядка»:</strong> В офлайн{' '}
-              <span className="font-mono text-xs">app/src/main/assets/index.html</span> добавлен полный справочник по 9 современным типам АКБ (LiFePO4, Li-Ion NMC, Li-Po, LTO, Na-Ion, AGM, GEL, EFB/Ca-Ca, Ni-MH/Ni-Cd) и калькулятор параметров зарядки с переходом в расчёт сечения провода.
+              <strong className="text-slate-900 dark:text-white">Офлайн-интерфейс и справочник АКБ:</strong> В{' '}
+              <span className="font-mono text-xs">app/src/main/assets/index.html</span> включены 9 типов современных аккумуляторов, расчёт зарядки и безличные формулировки всех рекомендаций.
             </li>
           </ul>
         </div>
@@ -99,8 +97,8 @@ export function ApkPackageModal({ open, onClose }: ApkPackageModalProps) {
         {/* Download Actions */}
         <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row gap-3">
           <a
-            href="/CalcWire-APK-Update.zip"
-            download="CalcWire-APK-Update.zip"
+            href="/CalcUPS-APK-Update.zip"
+            download="CalcUPS-APK-Update.zip"
             className="flex-1 px-4 py-3 rounded-xl bg-[#FFC400] hover:bg-[#e8b200] text-[#18242C] text-sm font-semibold flex items-center justify-center gap-2 transition-colors min-h-[44px]"
           >
             <FileArchive className="w-4 h-4 shrink-0" />
@@ -109,7 +107,7 @@ export function ApkPackageModal({ open, onClose }: ApkPackageModalProps) {
 
           <a
             href="/icon-512.png"
-            download="calcwire-icon-512.png"
+            download="calcups-icon-512.png"
             className="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold flex items-center justify-center gap-2 transition-colors min-h-[44px]"
           >
             <ImageIcon className="w-4 h-4 shrink-0" />
